@@ -30,7 +30,7 @@ veriloop/
 ## Quickstart
 
 ```bash
-cd /Users/jieli/dev/veriloop
+cd veriloop    # or wherever you cloned the repo
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env        # then fill in keys
