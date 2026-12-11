@@ -90,7 +90,7 @@ that use the full 8x4 area are favored. The "most novel designs" win.
 
 ## 6. Deadlines & Logistics
 
-- **Deadline: 11:59pm AoE, 2027-01-18.**
+- **Deadline: 11:59pm AoE, January 18, 2027** (2027-01-18).
 - Winners announced ~early Feb 2027; ~**four** designs taped out.
 - **March 2027 CMOS5L** shuttle (subject to foundry schedule).
 - Prize: paid tapeout; winners get the chip on a Tiny Tapeout demo board (ships worldwide).
