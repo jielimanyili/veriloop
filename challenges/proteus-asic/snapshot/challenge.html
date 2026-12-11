@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Jane Street Blog - Can you design a chip? Announcing the protocol emulator ASIC competition </title>
+  
+  <meta content='width=device-width, initial-scale=1, maximum-scale=1' name='viewport' />
+  <link href='//fonts.googleapis.com/css?family=Source+Code+Pro:500,600' rel='stylesheet' type='text/css'>
+  <link href="//cloud.webtype.com/css/91c6697f-d1f8-4e5e-815e-96f5e7970857.css" rel="stylesheet" type="text/css">
+  <link rel="shortcut icon" href="/static/img/lambda_logo.ico">
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" id="switch-style" href="/static/css/grid.css">
+  <link rel="alternate" type="application/atom+xml" title="Jane Street Blog" href="/feed.xml">
+  <meta name="twitter:title" content="Can you design a chip? Announcing the protocol emulator ASIC competition">
+<meta name="twitter:url" content="https://blog.janestreet.com/protocol-emulator-asic-competition/">
+
+  <meta name="twitter:description" content="Latest update: 8x4 tiles are confirmed for the March 2027 shuttle, and the Tiny Tapeout Verilog template targets CMOS5L on its main branch. The deadline is 1...">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://blog.janestreet.com/protocol-emulator-asic-competition/classic-phosphor-sweep.gif">
+
+
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can you design a chip? Announcing the protocol emulator ASIC competition">
+<meta property="og:description" content="Latest update: 8x4 tiles are confirmed for the March 2027 shuttle, and the Tiny Tapeout Verilog template targets CMOS5L on its main branch. The deadline is 1...">
+<meta property="og:url" content="https://blog.janestreet.com/protocol-emulator-asic-competition/">
+<meta property="og:site_name" content="Jane Street Blog">
+<meta property="og:image" content="https://blog.janestreet.com/protocol-emulator-asic-competition/classic-phosphor-sweep.gif">
+
+  
+
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    // set the default consent state on page load
+    if (localStorage.getItem("consentMode") === null) {
+        gtag("consent", "default", {
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+            analytics_storage: "denied",
+            personalization_storage: "denied",
+            functionality_storage: "denied",
+            security_storage: "denied"
+        });
+    } else {
+        gtag("consent", "default", JSON.parse(localStorage.getItem("consentMode")));
+    }
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SGY4B2FDND"></script>
+<script>
+    gtag('js', new Date());
+    gtag('config', 'G-SGY4B2FDND');
+</script>
+
+</head>
+
+
+<body>
+  <header>
+  <div class="logo-wrapper">
+    <a href="/" class="logo noline">
+      <img  src="/static/img/header.png" alt="Jane Street Blog logo">
+    </a>
+  </div>
+  <div class="main-menu">
+  <div class="container content">
+    <div class="wrapper">
+      <div class="left-container">
+        <a id="hamburger" href='#menu' class="toggle-link noline">
+          <i class="fa fa-navicon"></i>
+        </a>
+        <nav id="menu">
+          <a class="toggle-link noline"><i class="fa fa-close fa-lg"></i></a>
+          <ul class="links">
+            <li class="text-link">
+              <a href='/'>Home</a>
+            </li>
+            <li class="text-link">
+              <a href="/archive">All Posts</a>
+            </li>
+            <li class="text-link">
+              <a href="/machine-learning">Machine Learning</a>
+            </li>
+            <li class="text-link">
+              <a href="/authors">Authors Index</a>
+            </li>
+            <li class="text-link">
+              <a href="http://www.janestreet.com">Jane Street</a>
+            </li>
+            <li class="text-link mobile email-updates">
+              <a href="#">Subscribe to email updates</a>
+              <div id="mc-signup">
+  <form action="//janestreet.us10.list-manage.com/subscribe/post?u=c4f6c23879b87e463fac38cd1&amp;id=7baebe4e72&amp;f_id=00c4d1e5f0" method="post" name="mc-subscribe-form" target="_blank" novalidate>
+	    <label for="mc-email"><h3 class="title">Subscribe to Email Updates</h3></label>
+	    <input type="email" value="" name="EMAIL" id="mc-email" placeholder="Email Address" required>
+      <div class="hidden-input" aria-hidden="true"><input type="text" name="b_c4f6c23879b87e463fac38cd1_7baebe4e72" tabindex="-1" value=""></div>
+      <input type="submit" value="Subscribe" name="subscribe" id="mc-subscribe">
+  </form>
+</div> 
+            </li>
+            <li class="text-link mobile top-posts">
+              <a href="#">Featured Reads</a>
+              <span>
+                <ul>
+  <li>
+    <article>
+      <a href="/using-ascii-waveforms-to-test-hardware-designs/">
+        <span class="img-wrap featured-img centered">
+          <img src="/using-ascii-waveforms-to-test-hardware-designs/scientist_testing.jpg">
+          <div class="image-overlay">
+            <div class="flexbox">
+              <div class="text-overlay">
+                <hr class="separator">
+                <span class="read-more">Read more</span>
+                <hr class="separator">
+              </div>
+            </div>
+          </div>
+        </span>
+        <p>Using ASCII waveforms to test hardware designs</p>
+      </a>
+    </article>
+  </li>
+  <li>
+    <article>
+      <a href="/finding-memory-leaks-with-memtrace/">
+        <span class="img-wrap featured-img centered">
+          <img src="/finding-memory-leaks-with-memtrace/memory-leak.jpg">
+          <div class="image-overlay">
+            <div class="flexbox">
+              <div class="text-overlay">
+                <hr class="separator">
+                <span class="read-more">Read more</span>
+                <hr class="separator">
+              </div>
+            </div>
+          </div>
+        </span>
+        <p>Finding memory leaks with Memtrace</p>
+      </a>
+    </article>
+  </li>
+</ul>
+
+              </span>
+            </li>
+            <li class="text-link mobile tags">
+              <a href="#">Tags</a>
+              <span>
+                <ul class="tag-list">
+  
+  
+    
+      <li><a href="/tag/async">async</a></li>
+    
+      <li><a href="/tag/book">book</a></li>
+    
+      <li><a href="/tag/c">c</a></li>
+    
+      <li><a href="/tag/camlp4">camlp4</a></li>
+    
+      <li><a href="/tag/code-review">code-review</a></li>
+    
+      <li><a href="/tag/comments">comments</a></li>
+    
+      <li><a href="/tag/compiler">compiler</a></li>
+    
+      <li><a href="/tag/core">core</a></li>
+    
+      <li><a href="/tag/hackerschool">hackerschool</a></li>
+    
+      <li><a href="/tag/hg">hg</a></li>
+    
+      <li><a href="/tag/incremental">incremental</a></li>
+    
+      <li><a href="/tag/internship">internship</a></li>
+    
+      <li><a href="/tag/interviewing">interviewing</a></li>
+    
+      <li><a href="/tag/machine-learning">machine-learning</a></li>
+    
+      <li><a href="/tag/ocaml">ocaml</a></li>
+    
+      <li><a href="/tag/parallel-programming">parallel-programming</a></li>
+    
+      <li><a href="/tag/performance">performance</a></li>
+    
+      <li><a href="/tag/ppx">ppx</a></li>
+    
+      <li><a href="/tag/real-world-ocaml">real-world-ocaml</a></li>
+    
+      <li><a href="/tag/registers">registers</a></li>
+    
+      <li><a href="/tag/speed">speed</a></li>
+    
+      <li><a href="/tag/ui">ui</a></li>
+    
+  
+  
+</ul>
+
+              </span>
+            </li>
+            <li class="text-link mobile">
+              <a target="_blank" href="/feed.xml">Get the RSS feed</a>
+            </li>
+            <li class="text-link mobile">
+              <a target="_blank" href="https://opensource.janestreet.com/">Jane Street Open Source</a>
+            </li>
+            <li class="text-link mobile">
+              <a target="_blank" rel="noopener" href="https://www.janestreet.com/technology/">Join Our Team</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="stickyLogo">
+        <a href="/" class="logo noline"><img id="logo"  src="/static/img/header.png" alt="Jane Street logo"></a>
+      </div>
+      <div class="right-container">
+        <form role="search" class="search" method="get" action="/search.html">
+          <input class="navbar-search" type="search" placeholder="Type to search"/>
+        </form>
+        <a id="search-icon" href="#search">
+          <i class="fa fa-search" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</header>
+
+  <div class="main container">
+    <div class="content">
+      <div class="content-container">
+    <article>
+        <div class="post-header">
+            <div class="post-title">
+                <h3>Can you design a chip? Announcing the protocol emulator ASIC competition</h3>
+                
+            </div>
+            <span class="date">Sep 10, 2026 | </span>
+            <span class="reading-time" title="Estimated read time">
+                
+
+<span class="reading-time" title="Estimated read time">
+
+  13 min read
+
+</span>
+
+            </span>
+            <ul class="social-share">
+  <li>
+    <a href="https://www.facebook.com/sharer.php?u=https://blog.janestreet.com/protocol-emulator-asic-competition/" title="Share on Facebook" target="_blank" rel="noopener">
+      <i class="fa fa-facebook-square fa-2x" aria-hidden="true"></i>
+      <span class="sr-only">Share on Facebook</span>
+    </a>
+  </li>
+  <li>
+    <a href="https://twitter.com/intent/tweet?source=https://blog.janestreet.com/protocol-emulator-asic-competition/&text=Jane Street Blog - Can you design a chip? Announcing the protocol emulator ASIC competition https://blog.janestreet.com/protocol-emulator-asic-competition/" target="_blank" rel="noopener" title="Tweet">
+      <i class="fa fa-twitter-square fa-2x" aria-hidden="true"></i>
+      <span class="sr-only">Share on Twitter</span>
+    </a>
+  </li>
+  <li>
+    <a href="http://www.linkedin.com/shareArticle?mini=true&url=https://blog.janestreet.com/protocol-emulator-asic-competition/&title=Jane Street Blog - Can you design a chip? Announcing the protocol emulator ASIC competition&summary=Latest update: 8x4 tiles are confirmed for the March 2027 shuttle, and the Tiny Tapeout Verilog template targets CMOS5L on its main branch. The deadline is 11:59pm AoE (Anywhere on Earth) on January 18th, 2027. The FAQ answers the questions we’ve been getting, including SRAM power, the demo board clock...&source=https://blog.janestreet.com/protocol-emulator-asic-competition/" target="_blank" rel="noopener" title="Share on LinkedIn">
+      <i class="fa fa-linkedin-square fa-2x" aria-hidden="true"></i>
+      <span class="sr-only">Share on LinkedIn</span>
+    </a>
+  </li>
+</ul>
+
+            
+            
+            
+            
+            
+            
+
+
+  
+  
+    
+    
+    <div class="author img">
+      
+        <div class="author-avatar">
+          <a href="/author/benjamin-devlin"><img src="/static/img/avatars//benjamin-devlin.jpg" alt="Benjamin Devlin avatar"/></a>
+        </div>
+      
+      <div class="name">By: <a href="/author/benjamin-devlin">Benjamin Devlin</a></div>
+    </div>
+  
+
+
+            
+            
+            
+            
+
+
+  
+  
+    
+    
+    <div class="author img">
+      
+        <div class="author-avatar">
+          <a href="/author/anish-singhani"><img src="/static/img/avatars//anish-singhani.jpg" alt="Anish Singhani avatar"/></a>
+        </div>
+      
+      <div class="name">By: <a href="/author/anish-singhani">Anish Singhani</a></div>
+    </div>
+  
+
+
+            
+            
+            
+
+        </div>
+        <div class="post-content">
+            <p><strong>Latest update:</strong> 8x4 tiles are confirmed for the March 2027 shuttle, and the Tiny
+Tapeout Verilog template targets CMOS5L on its main branch. The deadline is 11:59pm AoE
+(Anywhere on Earth) on January 18th, 2027. The <a href="#faq">FAQ</a> answers the questions we’ve
+been getting, including SRAM power, the demo board clock and custom SDC files.</p>
+
+<hr />
+
+<p><br /></p>
+
+<p><a href="/protocol-emulator-asic-competition/oscilloscope-clean.png"><img src="/protocol-emulator-asic-competition/oscilloscope-clean.png" alt="Vintage oscilloscope illustration with UART, SPI, I2C, USB and 10BASE-T traces; independent time scales, not a real acquisition" style="display: block; width: 100%; height: auto;" /></a></p>
+
+<p>Last month, we asked you to <a href="https://blog.janestreet.com/can-you-reverse-engineer-an-asic/">reverse engineer a
+chip</a> from nothing but its
+layout and teased a bigger challenge. Results and our favorite writeups are coming soon.
+In the meantime, here’s our next challenge!</p>
+
+<p>This time, you’re designing the chip, and we’ll pay to fabricate our favorite designs!
+We’re particularly interested in projects with unique functionality, as well as those
+that demonstrate novel approaches to design and verification methodologies! Winners will
+receive a fabricated copy of their chip, mounted on dev boards, so they can test their
+design in real silicon.</p>
+
+<h2 id="the-challenge">The challenge</h2>
+
+<p>Design an <strong>open-source, general-purpose protocol emulator ASIC</strong>.</p>
+
+<p>Hardware protocols like UART, SPI, and I2C are simple enough that people routinely
+“bit-bang” them: toggle pins from software with careful timing instead of using a
+dedicated peripheral. A protocol emulator is a small chip built to do exactly that: a tiny
+CPU with an instruction set designed for reading pins, writing pins, counting cycles, and
+hitting timing precisely enough that you can implement a real protocol in firmware rather
+than in fixed logic. Something like that is a useful tool for hardware debugging and
+reverse engineering, which is a good part of what we do.</p>
+
+<p>The hard part is flexibility. The goal isn’t to put a UART block, an SPI block, and an
+I2C block on one die and call it done. Your chip should be reprogrammable enough to support
+new protocols <em>after</em> fabrication, within its timing and I/O constraints. For inspiration,
+look at the PIO state machines on the RP2040 or the PRU cores on TI’s Sitara parts, and
+consider what you’d do differently.</p>
+
+<ul>
+  <li>Start with UART, SPI, and I2C.</li>
+  <li>Stretch goals include low-speed USB and 10Mbit Ethernet.</li>
+  <li>Other interesting protocols to consider: JTAG, SWD, PS/2, CAN bus</li>
+  <li>If you have access to an FPGA, consider using it to test your RTL before the ASIC flow.</li>
+  <li>Show us anything else your architecture makes possible that we haven’t thought of.</li>
+</ul>
+
+<p>At Jane Street, we use <a href="https://hardcaml.org/">Hardcaml</a> to generate the RTL for our FPGA
+and ASIC designs. We are excited to see the languages and verification techniques you use,
+including formal methods, random constrained tests, AI-assisted verification, and more.
+As AI-assisted chip design becomes more common, we believe verification will be an
+extremely important aspect of the ASIC design flow going forwards.</p>
+
+<h2 id="the-rules">The rules</h2>
+
+<ul>
+  <li><strong>Process:</strong> We’re targeting IHP’s 130nm CMOS5L process through our friends at
+<a href="https://www.tinytapeout.com/">Tiny Tapeout</a>. Start with the <a href="https://github.com/TinyTapeout/ttihp-verilog-template">Tiny Tapeout IHP Verilog
+template</a>, which takes you from
+RTL to GDS. Its main branch now targets CMOS5L, so you no longer need the <code class="highlighter-rouge">cmos5l</code>
+branch. Set the tile size in <code class="highlighter-rouge">info.yaml</code> to 8x4.</li>
+  <li><strong>Area:</strong> The maximum area is 8x4 tiles per design. This is confirmed for the March 2027
+shuttle, and Tiny Tapeout says the tile sizes are final. Smaller designs are allowed,
+but each winner takes up a full 8x4 slot, so we’ll favor designs that make the most of
+the area.</li>
+  <li><strong>Open source:</strong> Your submission should be open source so others can use and build on it.
+Unlike the reverse-engineering puzzle, there’s no need to keep your work hidden until
+the deadline, so feel free to build in public!</li>
+  <li><strong>Teams:</strong> This is a much bigger project than the puzzle, so we strongly recommend
+working in teams. If you’re looking for teammates or want to chat with other entrants,
+the <a href="https://discord.gg/rMmn8kXJng">Tiny Tapeout Discord</a> has a competitions channel.</li>
+  <li><strong>Deadline:</strong> Submit your design by <strong>11:59pm AoE (Anywhere on Earth) on January 18th,
+2027</strong>.</li>
+  <li><strong>Prize:</strong> We’ll pay to tape out the most novel designs on a Tiny Tapeout shuttle.
+We’re targeting the <strong>March 2027 CMOS5L shuttle</strong>, subject to the foundry schedule.
+Winners will receive their chip on a <a href="https://tinytapeout.com/specs/pcb-etr/">Tiny Tapeout demo
+board</a> after fabrication, so you can test your
+design in silicon.</li>
+</ul>
+
+<p>We’re aiming to announce the selected designs in early February and currently plan to tape
+out around four designs. After the deadline, we’ll work with winners on small
+non-functional fixes, like re-hardening for a newer flow.</p>
+
+<h2 id="how-much-fits">How much fits?</h2>
+
+<p>An 8x4 allocation is 32 tiles. At approximately 202um × 155um per tile, that’s about 1.0
+mm² of nominal tile area. As a rough estimate, budget for about 1K logic cells per tile.
+You may need to get creative to fit the functionality you want.</p>
+
+<p>For instruction memory, SRAM can be more area-efficient than flip-flops. Tiny Tapeout has
+<a href="https://www.tinytapeout.com/chips/ttihp0p2/tt_um_urish_sram_test">examples of SRAM</a>
+running on this process node you can reference, and Ken Pettit has written a
+<a href="https://kdp1965.github.io/ihp-um-janestreet-prism/ihp_sram_macro.html">walkthrough</a> on
+adding an IHP SRAM macro to a CMOS5L tile.</p>
+
+<p>Run synthesis early, check the mapped cell area, and leave room for clock-tree buffers
+and routing. Then run the full place-and-route flow and check timing. A design that looks
+small enough after synthesis can still be difficult to route or too slow at your chosen
+clock frequency.</p>
+
+<h2 id="getting-started">Getting started</h2>
+
+<p>If you’ve never taped out a chip before, the
+<a href="https://www.tinytapeout.com/">Tiny Tapeout documentation</a> walks through the process end
+to end, and the tools are all free and open source. Start by getting a UART transmitter
+out of a pin. Then make it programmable.</p>
+
+<p><strong>Sign-up</strong> If you’re interested, please fill out our <a href="https://docs.google.com/forms/d/e/1FAIpQLSeF7fq756MegxZRQxotBwUJYZx-cL9MrGjxV0z4uD_J0sADxQ/viewform">sign-up
+form</a>.
+We’ll send updates about the tapeout template, deadlines, as well as providing the final
+submission link. Note that filling out the form is not a commitment to participating, it’s
+just to receive updates!</p>
+
+<p>We’ll add a final submission form to this page closer to the deadline!</p>
+
+<p>If you have questions along the way, check the <a href="#faq">FAQ</a> below or reach out to
+<a href="mailto:asic-competition@janestreet.com">asic-competition@janestreet.com</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+
+<h3 id="entering">Entering</h3>
+
+<p><strong>Who can enter, and how big can teams be?</strong><br />
+Students and professionals are both welcome. You can enter on your own or as a team
+(though we recommend teams), and there’s no limit on team size. Each team submits one entry.</p>
+
+<p><strong>Did my sign-up go through?</strong><br />
+The form doesn’t send a confirmation email. If you submitted it, you’re on the list, and
+there’s nothing else you need to do to register. The sign-up is just so we can send
+updates.</p>
+
+<p><strong>Can you review my architecture before I submit?</strong><br />
+To keep things fair we can’t review individual designs before the deadline, but feel free
+to email us specific questions.</p>
+
+<p><strong>Can the board ship to my country?</strong><br />
+Tiny Tapeout ships worldwide. If you’re unsure about your country, email us and we’ll check
+with them.</p>
+
+<h3 id="design">Design</h3>
+
+<p><strong>Will I need to re-harden if the template changes?</strong><br />
+Tiny Tapeout isn’t planning any changes to 8x4 (like pin positions, the power grid or the
+floorplan) that would mean re-hardening.</p>
+
+<p><strong>Can I use SRAM macros?</strong><br />
+Yes, you can use the IHP SRAM macros, including more than one, as long as everything fits
+in your tiles and passes the Tiny Tapeout precheck. Ken’s
+<a href="https://kdp1965.github.io/ihp-um-janestreet-prism/ihp_sram_macro.html">walkthrough</a>
+covers the RTL, LibreLane config, Metal4 power and sign-off, and uses two of them. There’s
+no limit on the number of macros beyond area.</p>
+
+<p><strong>My SRAM macro fails power-pin checks or is left unpowered. What should I do?</strong><br />
+The power grid generator cuts its stripes around macros, which can leave the macro
+unpowered or cause power-pin failures in precheck. Tiny Tapeout’s <a href="https://github.com/TinyTapeout/ttihp-cmos5l-sram-example">CMOS5L SRAM
+example</a> has an
+<code class="highlighter-rouge">ExtendPowerStripes</code> step that fixes this. A custom <code class="highlighter-rouge">pdn_cfg.tcl</code> is fine, but it still
+needs that step. Please don’t edit only the LEF to get past precheck: the chip’s top level
+places vias wherever the LEF says the power pins are, so a LEF that doesn’t match the GDS
+can leave your design unpowered. Afterwards, check that LVS matches and that the IR-drop
+report says all VPWR/VGND shapes are connected.</p>
+
+<p><strong>Magic DRC reports errors inside the SRAM macro. Is that a problem?</strong><br />
+No. The precheck and shuttle sign-off use KLayout DRC, not Magic, and Tiny Tapeout’s SRAM
+example turns off Magic DRC for these markers. It’s fine to make Magic DRC non-fatal as
+long as the markers are all inside the macro.</p>
+
+<p><strong>What pins are available?</strong><br />
+24 digital pins: 8 inputs, 8 outputs and 8 bidirectional, plus clock and reset. There are
+no analog pads, but analog or mixed-signal circuits inside your design (like a PLL) are
+fine as long as they pass precheck. The 8x4 tiles only get a 1.2V supply.</p>
+
+<p><strong>How fast can the I/O go?</strong><br />
+Tiny Tapeout estimates about 10 ns round trip through the pads and mux, and a max output
+frequency of around 66 MHz. There’s no CMOS5L silicon back yet, so these aren’t measured
+numbers.</p>
+
+<p><strong>What clock frequency should I target?</strong><br />
+There’s no target. Pick one that closes timing after place-and-route and meets the
+protocols you want to support. The RP2350 on the demo board generates the clock, and Tiny
+Tapeout has confirmed 60 MHz is OK.</p>
+
+<p><strong>How good is the demo board clock?</strong><br />
+Tiny Tapeout measured it at 60 MHz. The RP2350 runs at 120 MHz (from the 12 MHz crystal
+through the PLL, integer dividers only) and the PWM divides that by exactly 2, so there’s
+no fractional division. The duty cycle is 50% and the jitter is below what they could
+measure. Frequency accuracy is only as good as the crystal: the board they measured ran at
++92 ppm, and other boards will differ. If you need tight accuracy, for example ±100 ppm
+for 10BASE-T, drive the clock pin from a dedicated oscillator. The path through the chip’s
+mux and pads adds a few ns of jitter to outputs.</p>
+
+<p><strong>Can I use my own SDC constraints?</strong><br />
+Yes. Add <code class="highlighter-rouge">PNR_SDC_FILE</code> and <code class="highlighter-rouge">SIGNOFF_SDC_FILE</code> to <code class="highlighter-rouge">src/config.json</code>, pointing at your SDC
+file. It replaces the default constraints completely, so it needs to define your clocks and
+I/O constraints too. Tiny Tapeout’s FAQ has a <a href="https://tinytapeout.com/faq/#how-can-i-map-an-additional-external-clock-to-one-of-the-gpios">worked
+example</a>.
+It only affects timing inside your design, not through the chip’s mux and pads.</p>
+
+<p><strong>Can I use external parts on the board?</strong><br />
+Yes. The chip only has digital pins (3.3V I/O on the demo board), so things like pull-ups,
+transceivers or level shifting go on a Pmod. Tiny Tapeout’s
+<a href="https://tinytapeout.com/specs/pcb-etr/">Pmods</a> and <a href="https://tinytapeout.com/specs/pinouts/">recommended
+pinouts</a> are good examples of what’s possible.
+Please document anything your design needs.</p>
+
+<p><strong>Does it have to be a CPU?</strong><br />
+No. A CPU-style design is the most common approach, but an eFPGA, multiple engines sharing
+a pipeline, or something else entirely is fine, as long as the chip can be reprogrammed
+after fabrication to support new protocols. Whatever you build, include the software side:
+an assembler or toolchain (or bitstream flow) and example programs for the protocols you
+support.</p>
+
+<p><strong>Which protocols, and how fast?</strong><br />
+Start with UART, SPI and I2C. Stretch goals are low-speed USB and 10 Mbit Ethernet. There
+are no fixed speed requirements, and standard settings (common UART baud rates, SPI modes
+0-3, I2C at 100 and 400 kHz) are a good target. Running protocols concurrently, or
+supporting both controller and target roles, is a plus but not required. For USB and
+Ethernet, the more of the protocol work (line coding, CRC, clock recovery) your chip does
+itself, the better.</p>
+
+<p><strong>How does the program get loaded?</strong><br />
+That’s part of your design. The microcontroller on the demo board is the natural host, but
+any documented host works.</p>
+
+<p><strong>What about reset?</strong><br />
+Unlike an FPGA, flops don’t start at 0, so your design needs to use the reset signal
+(<code class="highlighter-rouge">rst_n</code>) to get into a known state. On the demo board it’s triggered by a button or from
+software. When your design is deselected it’s powered down and loses its state, so plan to
+reload the program after it’s selected again. Tiny Tapeout has more on <a href="https://tinytapeout.com/hdl/fpga_vs_asic/">moving from FPGA
+to ASIC</a>.</p>
+
+<h3 id="submission-and-judging">Submission and judging</h3>
+
+<p><strong>What do I submit?</strong><br />
+A link to your public repository with your RTL, tests and a passing GDS/precheck from the
+Tiny Tapeout flow. Please also include documentation of your architecture and instruction
+set, your assembler or toolchain with example programs, and a write-up of your
+verification approach. A video or demo isn’t required, but we’ll look at it if you have
+one.</p>
+
+<p><strong>What sign-off do I need?</strong><br />
+A clean run through the Tiny Tapeout flow and precheck. You’re not expected to run extra
+sign-off on top of that. We strongly recommend gate-level simulation to catch design (and
+occasionally tool) errors. If something slips past precheck, Tiny Tapeout will reach out
+and work out a fix with you.</p>
+
+<p><strong>Can I use my own GDS flow?</strong><br />
+Please stick to the Tiny Tapeout flow, since that’s how the winning designs get onto the
+shuttle. If your design is big enough to hit GitHub Actions’ 6-hour limit, you can <a href="https://tinytapeout.com/guides/local-hardening/">run the
+flow locally</a> and submit using Tiny
+Tapeout’s custom GDS action instead. Use the latest ttihp27a release of the action. It
+still needs to pass precheck. The <a href="https://github.com/TinyTapeout/ttihp-analog-template">analog
+template</a> shows how it’s set up.</p>
+
+<p><strong>Can I use my own verification tools?</strong><br />
+Yes, use whatever tools you like, just describe them in your write-up. If some of your
+tests also run on open-source tools (like the cocotb tests in the template), that helps us
+run them ourselves, but it isn’t required.</p>
+
+<p><strong>Can I use AI tools?</strong><br />
+Yes. Please describe how you used them in your write-up.</p>
+
+<p><strong>Does my repo need to be public now?</strong><br />
+No. You can develop privately and make the repo public when you submit, or build in public
+if you prefer.</p>
+
+<p><strong>How will entries be judged?</strong><br />
+There’s no fixed weighting. Flexibility is the main thing: can the chip be reprogrammed to
+support protocols it wasn’t designed for? Beyond that, we’ll look at which protocols you
+demonstrate, anything unique your architecture makes possible, and how you designed and
+verified it. A design with fewer protocols but a strong architecture and verification
+approach can definitely be competitive. We’ll also weigh your write-up heavily, how easy it
+is to read, and how clearly it explains any new techniques or flows you introduce.</p>
+
+<h2 id="hardware-at-jane-street">Hardware at Jane Street</h2>
+
+<p>The hardware team at Jane Street designs FPGAs and ASICs that run some of the fastest
+trading systems in the world. If designing a chip for fun sounds like your kind of thing,
+take a look at our hardware
+<a href="https://www.janestreet.com/join-jane-street/position/8624440002/">internships</a> and
+<a href="https://www.janestreet.com/join-jane-street/position/8646893002/">full-time roles</a>. You can
+also explore <a href="https://hardcaml.org/">Hardcaml</a>, our open-source OCaml hardware design
+libraries, or <a href="https://bit.ly/4lEqiqb">stay in touch</a>.</p>
+
+        </div>
+        <div class="bios-container">
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <p class="bio">Ben is a hardware developer at Jane Street. Originally from New
+Zealand, with a Ph.D. in EE from the University of Tokyo, he is
+interested in the outdoors, sci-fi, cryptography, and pretty much
+anything tech related.
+</p>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <p class="bio">Anish joined Jane Street as an FPGA engineer in 2024 after graduating from
+Carnegie Mellon. He particularly enjoys building software tools to make
+hardware design more efficient.
+</p>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+        </div>
+        
+        <p class="tag-label">
+
+  <div class="tags">
+    
+  </div>
+
+</p>
+        
+    </article>
+    <div class="post-nav">
+  
+    <a class="btn prev" href="/can-you-reverse-engineer-an-asic/"><i class="fa fa-angle-left"></i><span class="short"> prev</span><span class="long">ious post</span></a>
+  
+  
+    <a class="btn next" href="/a-study-of-sequence-weighting-at-scale/"><span class="short">next </span><span class="long">post </span><i class="fa fa-angle-right"></i></a>
+  
+</div>
+
+</div>
+
+    </div>
+    <div class="sidebar">
+  <div class="widget email-signup">
+    <div id="mc-signup">
+  <form action="//janestreet.us10.list-manage.com/subscribe/post?u=c4f6c23879b87e463fac38cd1&amp;id=7baebe4e72&amp;f_id=00c4d1e5f0" method="post" name="mc-subscribe-form" target="_blank" novalidate>
+	    <label for="mc-email"><h3 class="title">Subscribe to Email Updates</h3></label>
+	    <input type="email" value="" name="EMAIL" id="mc-email" placeholder="Email Address" required>
+      <div class="hidden-input" aria-hidden="true"><input type="text" name="b_c4f6c23879b87e463fac38cd1_7baebe4e72" tabindex="-1" value=""></div>
+      <input type="submit" value="Subscribe" name="subscribe" id="mc-subscribe">
+  </form>
+</div> 
+  </div>
+
+  <div class="widget">
+    <h3 class="title">Signals & Threads Podcast</h3>
+    <div class="input-wrap">
+      <a target="_blank" href="https://signalsandthreads.com/trading-at-the-speed-of-chat/">
+         <img src="/static/img/signals-and-threads-promo.png" style="border: solid 1px #e6e5e5"/>
+      </a>
+      <a target="_blank" href="https://signalsandthreads.com/trading-at-the-speed-of-chat/">
+        <div style="height:35px; margin-top:20px; border: 1px solid #e6e5e5; background:#EDEFF2; text-align:center;">
+          <p style="margin-top:4px">Listen to the latest episode</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="widget">
+    <h3 class="title">Featured Tech Talk</h3>
+    <div class="input-wrap">
+      <a target="_blank" href="https://www.youtube.com/watch?v=Rt3XyeFHvt4">
+         <p style="font-size:14px; line-height:1.4;">The Algorithm for Precision Medicine</p>
+         <img src="/static/img/youtube.png"/>
+      </a>
+      <a target="_blank" href="https://www.youtube.com/channel/UCDsVC_ewpcEW_AQcO-H-RDQ/videos">
+        <div style="height:35px; margin-top:20px; border: 1px solid #e6e5e5; background:#EDEFF2; text-align:center;">
+          <p style="margin-top:4px">Jane Street YouTube Channel</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="widget top-posts">
+    <h3 class="title">Featured Reads</h3>
+    <ul>
+  <li>
+    <article>
+      <a href="/using-ascii-waveforms-to-test-hardware-designs/">
+        <span class="img-wrap featured-img centered">
+          <img src="/using-ascii-waveforms-to-test-hardware-designs/scientist_testing.jpg">
+          <div class="image-overlay">
+            <div class="flexbox">
+              <div class="text-overlay">
+                <hr class="separator">
+                <span class="read-more">Read more</span>
+                <hr class="separator">
+              </div>
+            </div>
+          </div>
+        </span>
+        <p>Using ASCII waveforms to test hardware designs</p>
+      </a>
+    </article>
+  </li>
+  <li>
+    <article>
+      <a href="/finding-memory-leaks-with-memtrace/">
+        <span class="img-wrap featured-img centered">
+          <img src="/finding-memory-leaks-with-memtrace/memory-leak.jpg">
+          <div class="image-overlay">
+            <div class="flexbox">
+              <div class="text-overlay">
+                <hr class="separator">
+                <span class="read-more">Read more</span>
+                <hr class="separator">
+              </div>
+            </div>
+          </div>
+        </span>
+        <p>Finding memory leaks with Memtrace</p>
+      </a>
+    </article>
+  </li>
+</ul>
+
+  </div>
+
+  <div class="widget tags-list">
+    <h3 class="title">Tags</h3>
+    <ul class="tag-list">
+  
+  
+    
+      <li><a href="/tag/async">async</a></li>
+    
+      <li><a href="/tag/book">book</a></li>
+    
+      <li><a href="/tag/c">c</a></li>
+    
+      <li><a href="/tag/camlp4">camlp4</a></li>
+    
+      <li><a href="/tag/code-review">code-review</a></li>
+    
+      <li><a href="/tag/comments">comments</a></li>
+    
+      <li><a href="/tag/compiler">compiler</a></li>
+    
+      <li><a href="/tag/core">core</a></li>
+    
+      <li><a href="/tag/hackerschool">hackerschool</a></li>
+    
+      <li><a href="/tag/hg">hg</a></li>
+    
+      <li><a href="/tag/incremental">incremental</a></li>
+    
+      <li><a href="/tag/internship">internship</a></li>
+    
+      <li><a href="/tag/interviewing">interviewing</a></li>
+    
+      <li><a href="/tag/machine-learning">machine-learning</a></li>
+    
+      <li><a href="/tag/ocaml">ocaml</a></li>
+    
+      <li><a href="/tag/parallel-programming">parallel-programming</a></li>
+    
+      <li><a href="/tag/performance">performance</a></li>
+    
+      <li><a href="/tag/ppx">ppx</a></li>
+    
+      <li><a href="/tag/real-world-ocaml">real-world-ocaml</a></li>
+    
+      <li><a href="/tag/registers">registers</a></li>
+    
+      <li><a href="/tag/speed">speed</a></li>
+    
+      <li><a href="/tag/ui">ui</a></li>
+    
+  
+  
+</ul>
+
+  </div>
+
+  <div class="widget">
+    <h3 class="title">RSS</h3>
+    <div class="input-wrap">
+      <a target="_blank" href="/feed.xml">Get the RSS feed</a>
+    </div>
+  </div>
+
+  <div class="widget">
+    <h3 class="title">Jane Street Open Source</h3>
+    <div class="input-wrap">
+      <a target="_blank" href="https://opensource.janestreet.com/">From committing patches to the Linux kernel to releasing our own projects, we’re always looking for ways to participate in the open source community.</a>
+    </div>
+  </div>
+
+  <div class="widget">
+    <h3 class="title">Join Our Team</h3>
+    <div class="sidebar-callout">
+  <a target="_blank" rel="noopener" href="https://www.janestreet.com/technology/">
+    <img class="logo" src="/static/img/janestreet_logo.jpg" alt="Jane Street" />
+    <div class="slogan">Where FP meets the real world.</div>
+    <p>If you're interested in working at a place where functional programming meets the real world, then apply for a job at Jane Street.</p>
+    <p>Learn more</p>
+  </a>
+</div>
+
+  </div>
+</div>
+
+  </div>
+  <footer>
+  <div class="container">
+    <div class="content">
+      
+        
+          <ul>
+            
+              <li><a  href="https://www.janestreet.com/who-we-are/">Who We Are</a></li>
+            
+          </ul>
+        
+        
+      
+        
+          <ul>
+            
+              <li><a  href="https://www.janestreet.com/what-we-do/overview/">What We Do</a></li>
+            
+          </ul>
+        
+        
+      
+        
+          <ul>
+            
+              <li><a  href="https://www.janestreet.com/what-we-do/client-offering/">Client Offering</a></li>
+            
+          </ul>
+        
+        
+      
+        
+          <ul>
+            
+              <li><a  href="https://www.janestreet.com/the-latest/">The Latest</a></li>
+            
+          </ul>
+        
+        
+      
+        
+          <ul>
+            
+              <li><a  href="https://www.janestreet.com/culture/overview/">Culture</a></li>
+            
+          </ul>
+        
+        
+      
+        
+          <ul>
+            
+              <li><a  href="https://www.janestreet.com/join-jane-street/overview/">Join Jane Street</a></li>
+            
+          </ul>
+        
+        
+      
+        
+          <ul>
+            
+              <li><a  href="https://www.janestreet.com/contact-us/">Contact Us</a></li>
+            
+          </ul>
+        
+        
+      
+        
+        
+          <div class="legal">
+            <div class="disclosures-policies"><a href="https://www.janestreet.com/disclosures-and-policies/">Disclosures & Policies</a></div>
+            <p class="copyright">
+              &copy; Copyright 2015-2026 Jane Street Group, LLC. All rights reserved. Services are provided in the U.S. by Jane Street Capital, LLC and Jane Street Execution Services, LLC, each of which is a SEC-registered broker dealer and member of FINRA (<a href="https://www.finra.org/">www.finra.org</a>). Regulated activities are undertaken in Europe by Jane Street Financial Limited, an investment firm authorized and regulated by the U.K. Financial Conduct Authority, and Jane Street Netherlands B.V., an investment firm authorized and regulated by the Netherlands Authority for the Financial Markets (<i>Autoriteit Financiële Markten</i>), and in Hong Kong by Jane Street Hong Kong Limited, a regulated entity under the Hong Kong Securities and Futures Commission (CE No. BAL548). Each of these entities is a wholly owned subsidiary of Jane Street Group, LLC. This material is provided for informational purposes only and does not constitute an offer or solicitation for the purchase or sale of any security or other financial instrument. | Jane Street and the concentric circle mark are registered trademarks of Jane Street.
+            </p>
+            <span class="policy-links">
+              
+                <a target="_blank" rel="noopener" href="https://www.janestreet.com/privacy-notice/">Privacy</a>
+              
+                <a target="_blank" rel="noopener" href="https://www.janestreet.com/ad-cookie-policy/">Cookies</a>
+              
+            </span>
+          </div>
+        
+      
+    </div>
+  </div>
+</footer>
+<script src="/static/js/main.js"></script>
+
+  <div class="backtotop">
+    <i class="fa fa-chevron-up" aria-hidden="true"></i>
+  </div>
+  <!-- cookie consent banner -->
+<div id="cookie-consent-banner" class="cc-window cc-banner cc-type-info cc-theme-block cc-bottom">
+  <span class="cc-message">
+    Jane Street Group, LLC uses cookies and similar technologies, including third-party cookies, on this Site to provide basic functionalities and perform analytics. You may accept or decline cookies by selecting “Accept” or “Reject”. For information regarding our cookie practices, see Jane Street’s
+    <a rel="noopener noreferrer nofollow" class="cc-link" href="https://www.janestreet.com/ad-cookie-policy"
+      target="_blank">Ad and Cookie Policy</a>.
+  </span>
+  <div class="cc-compliance">
+    <a id="btn-accept-all" class="cc-btn cc-dismiss cookie-consent-button">Accept All</a>
+    <a id="btn-reject-all" class="cc-btn cc-deny cookie-consent-button">Reject All</a>
+  </div>
+</div>
+
+<!-- handle consent updates -->
+<script>
+  function hideBanner() {
+    document.getElementById("cookie-consent-banner").style.display = "none";
+  }
+
+  if (localStorage.getItem("consentMode") === null) {
+    document
+      .getElementById("btn-accept-all")
+      .addEventListener("click", function () {
+        setConsent({
+          necessary: true,
+          analytics: true,
+          preferences: true,
+          marketing: true,
+        });
+        hideBanner();
+      });
+    document
+      .getElementById("btn-reject-all")
+      .addEventListener("click", function () {
+        setConsent({
+          necessary: false,
+          analytics: false,
+          preferences: false,
+          marketing: false,
+        });
+        hideBanner();
+      });
+    document.getElementById("cookie-consent-banner").style.display = "block";
+  } else {
+    hideBanner();
+  }
+
+  function setConsent(consent) {
+    const consentMode = {
+      ad_storage: consent.marketing ? "granted" : "denied",
+      ad_user_data: consent.marketing ? "granted" : "denied",
+      ad_personalization: consent.marketing ? "granted" : "denied",
+      analytics_storage: consent.analytics ? "granted" : "denied",
+      personalization_storage: consent.preferences ? "granted" : "denied",
+      functionality_storage: consent.necessary ? "granted" : "denied",
+      security_storage: consent.necessary ? "granted" : "denied"
+    };
+    gtag("consent", "update", consent);
+    localStorage.setItem("consentMode", JSON.stringify(consentMode));
+  }
+</script>
+
+</body>
+
+</html>

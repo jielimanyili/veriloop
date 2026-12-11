@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from loop_core.config import list_models, load_roster
 from loop_core.dispatch import dispatch
-from loop_core.fetch import fetch_text
+from loop_core.fetch import snapshot
 from loop_core.orchestrate import generate
 
 CHALLENGE_URL = "https://blog.janestreet.com/protocol-emulator-asic-competition/"
@@ -59,9 +59,10 @@ def main() -> None:
     judge = [m["name"] for _, m in list_models(roster, "judge")][0]
     print(f"generators={generators} judge={judge}")
 
-    text = fetch_text(CHALLENGE_URL)
-    (HERE / "challenge.md").write_text(text, encoding="utf-8")
-    print(f"fetched {len(text)} chars -> challenge.md")
+    prov = snapshot(CHALLENGE_URL, HERE / "snapshot")
+    text = (HERE / "snapshot" / "challenge.md").read_text(encoding="utf-8")
+    print(f"snapshotted: {prov['html_bytes']} html bytes, {prov['md_chars']} md chars, "
+          f"sha256_html={prov['sha256_html'][:16]}... fetched_at={prov['fetched_at']}")
 
     prompt = EXTRACT_PROMPT.format(text=text)
     results = generate(prompt, generators, step="phase1-extract")
