@@ -1,0 +1,26 @@
+# VeriLoop model roster. Edit freely — no code changes needed.
+# role: generator | judge
+providers:
+  anthropic:
+    type: cli                 # invoked via the `claude` CLI
+    models:
+      - name: opus
+        id: opus
+        role: generator
+      - name: sonnet
+        id: sonnet
+        role: generator
+      - name: judge-opus
+        id: opus
+        role: judge
+  deepseek:
+    type: openai-compat
+    base_url_env: LLM_BASE_URL
+    api_key_env: LLM_API_KEY
+    models:
+      - name: deepseek-chat
+        id: deepseek-chat
+        role: generator
+      - name: deepseek-reasoner
+        id: deepseek-reasoner
+        role: generator

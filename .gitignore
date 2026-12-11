@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Secrets
+.env
+
+# Raw interaction traces (regenerable; keep dir via .gitkeep)
+loop-log/*.jsonl
+loop-log/*.ndjson
+
+# HDL build artifacts
+*.o
+*.vvp
+*.vcd
+*.fst
+*.ghw
+build/
+obj_dir/
+
+# OS
+.DS_Store
