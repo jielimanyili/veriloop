@@ -5,7 +5,8 @@ requirements, assembles domain knowledge + real verification tools, plans,
 executes, validates against external ground truth, and iterates — with humans
 only at decision gates.
 
-See [GOAL.md](GOAL.md) for the frozen goal and the **prime directive**.
+See [GOAL.md](GOAL.md) for the frozen goal and the **prime directive**, and
+[ARCHITECTURE.md](ARCHITECTURE.md) for the platform design (ADRs in [docs/adr/](docs/adr/)).
 
 ## Structure
 
