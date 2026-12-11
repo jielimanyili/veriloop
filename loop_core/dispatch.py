@@ -29,15 +29,19 @@ class DispatchResult:
     reasoning: Optional[str] = None
     tokens_in: Optional[int] = None
     tokens_out: Optional[int] = None
+    cost_usd: Optional[float] = None
     duration_s: float = 0.0
     raw: dict[str, Any] = field(default_factory=dict)
 
     def summary(self) -> str:
-        return (
+        s = (
             f"[{self.provider}/{self.model} ({self.role})] "
             f"{self.tokens_in or '?'}in/{self.tokens_out or '?'}out "
             f"{self.duration_s:.1f}s"
         )
+        if self.cost_usd is not None:
+            s += f" ${self.cost_usd:.4f}"
+        return s
 
 
 def _run_claude(prompt: str, model_id: str, system: Optional[str]) -> dict[str, Any]:
@@ -54,11 +58,17 @@ def _run_claude(prompt: str, model_id: str, system: Optional[str]) -> dict[str, 
     text = raw.get("result") or raw.get("content") or raw.get("text") or ""
     if not isinstance(text, str):
         text = json.dumps(text) if text else ""
+    input_tokens = (
+        (usage.get("input_tokens") or 0)
+        + (usage.get("cache_creation_input_tokens") or 0)
+        + (usage.get("cache_read_input_tokens") or 0)
+    )
     return {
         "text": text,
         "reasoning": None,
-        "tokens_in": usage.get("input_tokens"),
+        "tokens_in": input_tokens,
         "tokens_out": usage.get("output_tokens"),
+        "cost_usd": raw.get("total_cost_usd"),
         "duration_s": dur,
         "raw": raw,
     }
@@ -105,6 +115,7 @@ def _run_openai_compat(prompt, model_id, system, temperature, base_url, api_key)
         "reasoning": getattr(msg, "reasoning_content", None),
         "tokens_in": usage.prompt_tokens if usage else None,
         "tokens_out": usage.completion_tokens if usage else None,
+        "cost_usd": None,
         "duration_s": dur,
         "raw": {"id": getattr(resp, "id", None), "model": getattr(resp, "model", None)},
     }
@@ -143,6 +154,7 @@ def dispatch(
         reasoning=result["reasoning"],
         tokens_in=result["tokens_in"],
         tokens_out=result["tokens_out"],
+        cost_usd=result.get("cost_usd"),
         duration_s=result["duration_s"],
         raw=result["raw"],
     )
@@ -159,6 +171,7 @@ def dispatch(
         reasoning=res.reasoning,
         tokens_in=res.tokens_in,
         tokens_out=res.tokens_out,
+        cost_usd=res.cost_usd,
         duration_s=res.duration_s,
     )
     return res
