@@ -1,0 +1,32 @@
+8x4
+32 tiles
+202
+155
+1.0 mm
+1K logic
+24 digital
+8 input
+8 output
+8 bidirectional
+60 MHz
+66 MHz
+10 ns
+January 18
+March 2027
+CMOS5L
+130nm
+1.2V
+3.3V
+ppm
+ttihp27a
+KLayout
+rst_n
+RP2350
+UART
+SPI
+I2C
+JTAG
+SWD
+CAN
+USB
+10BASE-T
