@@ -19,13 +19,13 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done · `[!]` blocked
 
 | Gate | Phase | Status |
 |---|---|---|
-| Post-spec | 1 | ⏳ **AWAITING sign-off** — review [`SPEC.md`](challenges/proteus-asic/SPEC.md) + `manifest.yaml` |
+| Post-spec | 1 | ✅ **RATIFIED** — PR #17 merged |
 | Post-architecture | 2 | not reached |
 | Pre-submit / pre-spend | 4 | not reached |
 
 ## Current focus
 
-Parked at the **post-spec gate**. Next action: sign off on SPEC.md + manifest.yaml → start Phase 2.
+Phase 1 ratified (PR #17). Next: Phase 1.5 (proof infrastructure) or Phase 2 (architecture bake-off).
 
 ## Metrics
 
