@@ -9,6 +9,7 @@ Lightweight records of significant architectural decisions for VeriLoop.
 | 0003 | [Human gates at phase boundaries](0003-human-gates-at-phase-boundaries.md) | accepted |
 | 0004 | [Multi-model generation & consolidation](0004-multi-model-generation-and-consolidation.md) | accepted |
 | 0005 | [Python host tooling & config-driven roster](0005-python-host-tooling-and-config-driven-roster.md) | accepted |
+| 0006 | [Dogfooding — solve instances through the platform's own loop](0006-dogfooding-solve-through-the-loop.md) | accepted |
 
 ## Format
 
