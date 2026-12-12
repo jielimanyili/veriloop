@@ -1,0 +1,54 @@
+challenge: Proteus
+primary_artifacts:
+  - name: Reprogrammable protocol-emulator RTL
+    phase: 3
+    rationale: Core judged design deliverable implementing firmware-driven protocols, I/O, timing, and program loading.
+  - name: Architecture and instruction-set documentation
+    phase: 2
+    rationale: Explicitly required submission documentation and judged for clarity and novelty.
+  - name: Assembler and toolchain
+    phase: 4
+    rationale: Required software side enabling post-fabrication reprogrammability; judged as part of flexibility.
+  - name: Example protocol programs
+    phase: 4
+    rationale: Required examples demonstrating baseline protocols and reprogrammability to judges.
+  - name: Program-loading host interface and documentation
+    phase: 4
+    rationale: Functional requirement that program loading be part of the design and documented; supports reprogrammability.
+  - name: Testbenches and verification test suite
+    phase: 5
+    rationale: Tests are an explicit submission requirement and support judged verification methodology.
+  - name: Verification write-up including tools
+    phase: 5
+    rationale: Explicitly required documentation; judged under design and verification methodology.
+  - name: GDS layout and precheck-clean Tiny Tapeout submission
+    phase: 6
+    rationale: Passing GDS/precheck is explicitly required and judged; GDS is a submission deliverable.
+  - name: Submission write-up and README
+    phase: 7
+    rationale: Write-up quality is heavily judged; ties architecture, verification, usage, and results together.
+  - name: AI-tool usage description
+    phase: 7
+    rationale: Explicitly required description when AI tools are used; part of judged write-up.
+glue:
+  - name: Tiny Tapeout IHP Verilog template setup and flow configuration (config.json, SDC)
+    rationale: Challenge-specific scaffolding for the ASIC flow; not a standalone judged design artifact.
+  - name: Precheck and GDS flow automation, including local/custom GDS action setup (ttihp27a)
+    rationale: Runs the deterministic Tiny Tapeout flow; produces but is not itself the judged GDS/precheck deliverable.
+  - name: Test runner, regression, and CI scripts
+    rationale: Automation that executes the primary test suite; scaffolding rather than the tests themselves.
+  - name: Loop orchestration scripts for multi-model generation and deterministic validation
+    rationale: Challenge-specific scaffolding that runs the AI loop; hand-authoring is allowed.
+  - name: Packaging and release scripts for the submission repository
+    rationale: Administrative/build glue; not a judged technical deliverable.
+ambiguous:
+  - name: info.yaml 8x4 tile-size configuration
+    note: Required Tiny Tapeout flow configuration but not clearly a judged design artifact; lean glue.
+  - name: External parts/Pmods documentation
+    note: Required only when external parts are used; lean primary when applicable, otherwise omit.
+  - name: FPGA test harness
+    note: Encouraged but not required; may support judged verification methodology, lean glue unless presented as a primary verification artifact.
+  - name: Optional video/demo
+    note: Not required; may help judging but is optional outreach, lean non-primary.
+  - name: Open-source license file
+    note: Open-source submission is required but license is unspecified; administrative/legal glue, not a judged technical artifact.

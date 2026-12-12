@@ -1,0 +1,43 @@
+challenge: Proteus
+primary_artifacts:
+  - name: RTL
+    phase: 3
+    rationale: Explicitly required in the submission and embodies the protocol emulator design being judged.
+  - name: Tests
+    phase: 3
+    rationale: Explicitly required in the submission; verification methodology is a judging criterion.
+  - name: GDS/precheck pass
+    phase: 5
+    rationale: Explicitly required in the submission ("passing GDS/precheck") and gate for tapeout.
+  - name: Architecture documentation
+    phase: 4
+    rationale: Required to include; write-up quality is heavily weighted in judging.
+  - name: Instruction-set documentation
+    phase: 4
+    rationale: Required to include; judged via write-up quality.
+  - name: Assembler/toolchain
+    phase: 2
+    rationale: Explicitly required in submission; enables reprogrammability, the main judging criterion.
+  - name: Example programs
+    phase: 2
+    rationale: Explicitly required with the toolchain; demonstrate protocols, a judging criterion.
+  - name: Verification write-up
+    phase: 4
+    rationale: Required to include; design & verification methodology is a judging criterion.
+  - name: AI-tool usage description
+    phase: 4
+    rationale: Required to include in submission documentation.
+  - name: External parts/Pmods documentation
+    phase: 4
+    rationale: Required to include if used; part of the judged write-up.
+ambiguous:
+  - name: Program loading host interface/routines
+    note: "Program loading is 'part of the design' but it may be split between RTL (judged) and host-side scripts (glue); lean toward treating the on-chip loader as RTL and host scripts as glue."
+  - name: SDC timing constraints (PNR_SDC_FILE/SIGNOFF_SDC_FILE)
+    note: Config may be considered either a judged flow artifact or scaffolding; lean toward scaffolding unless the write-up treats it as a deliverable.
+  - name: info.yaml configuration
+    note: Required for tapeout but is boilerplate configuration; lean glue.
+  - name: Demo video
+    note: Optional and could be seen as judging material, but not required; lean glue/out-of-scope.
+  - name: FPGA test harness
+    note: FPGA testing is 'encouraged' but not required; may be considered part of verification or just scaffolding; lean glue.

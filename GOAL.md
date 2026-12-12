@@ -27,7 +27,7 @@ non-LLM oracle.
 ```
 challenge URL
    ▼
-[1] Parse requirements ─────────▶ SPEC (frozen)
+[1] Parse requirements + partition deliverables ─▶ SPEC + manifest (frozen)
 [2] Assemble knowledge + tools ─▶ Knowledge Pack (frozen)
 [3] Plan ───────────────────────▶ Architecture (frozen)
 [4] Execute ────────────────────▶ Implementation
@@ -41,7 +41,9 @@ challenge URL
 - **Tools verify** (deterministic validators — never an LLM).
 - **Humans decide** at gates where no oracle exists.
 
-## Two deliverables
+## Deliverable and proof-of-concept
 
-1. **The platform** (`loop_core/` + orchestration) — reusable, challenge-agnostic.
-2. **Proteus ASIC** (`challenges/proteus-asic/`) — first proof-of-concept instance.
+**The deliverable is the platform itself** — `loop_core/` plus the process
+(snapshot → extract → partition → plan → execute → validate → revise, with human gates).
+**Challenges are proof-of-concept instances** that exercise and validate the platform,
+not ends in themselves. Proteus ASIC (`challenges/proteus-asic/`) is the first such PoC.

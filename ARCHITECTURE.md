@@ -62,7 +62,7 @@ produced the real ranking. See [ADR-0002](docs/adr/0002-deterministic-oracles-ov
 ```mermaid
 flowchart TD
     URL[challenge URL] --> FETCH[fetch]
-    FETCH --> P1["1. Parse requirements"] --> SPEC[(SPEC.md · frozen)]
+    FETCH --> P1["1. Parse + partition"] --> SPEC[(SPEC.md + manifest.yaml · frozen)]
     P1 --> P2["2. Assemble knowledge + tools"] --> KP[(Knowledge Pack · frozen)]
     P2 --> P3["3. Plan"] --> ARCH[(Architecture · frozen)]
     P3 --> P4["4. Execute"] --> IMPL[Implementation]
@@ -87,10 +87,11 @@ Per artifact: **generate** (N candidates in parallel) → **deterministic-valida
 Configured in `roster.yaml` (no code changes). Generators propose; the judge scores subjective
 qualities; the orchestrator consolidates and runs the oracles.
 
-## 7. Two deliverables
+## 7. Deliverable vs proof-of-concept
 
-1. **The platform** (`loop_core/`) — the durable, reusable engine.
-2. **Challenge instances** (`challenges/<name>/`) — Proteus ASIC is the first.
+The **platform is the deliverable** (`loop_core/` + the process + the discipline).
+**Challenge instances** (`challenges/<name>/`) are proof-of-concept runs that exercise and
+validate the platform — Proteus ASIC is the first PoC, not a co-equal deliverable.
 
 ## 8. Reusability — "change the URL"
 
@@ -108,7 +109,7 @@ generated validator before it is allowed to grade anything.
 ## 10. Status
 
 - [x] Phase 0 — scaffold + dispatch harness + trace logging
-- [x] Phase 1 — requirements extraction → `challenges/proteus-asic/SPEC.md`
+- [x] Phase 1 — requirements extraction + deliverable partition → SPEC.md + manifest.yaml
 - [ ] Phase 1.5 — self-provisioning (knowledge pack + validator meta-validation)
 - [ ] Phase 2 — ISA + architecture bake-off
 - [ ] Phase 3 — RTL + assembler + firmware

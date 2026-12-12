@@ -9,7 +9,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done · `[!]` blocked
 ## Phases
 
 - [x] **Phase 0** — scaffold + dispatch harness + trace logging (`fb12928`)
-- [x] **Phase 1** — requirements extraction → [`SPEC.md`](challenges/proteus-asic/SPEC.md)
+- [x] **Phase 1** — requirements extraction + deliverable partition → [`SPEC.md`](challenges/proteus-asic/SPEC.md) + `manifest.yaml`
 - [ ] **Phase 1.5** — self-provisioning (knowledge pack + validator meta-validation)
 - [ ] **Phase 2** — ISA + architecture bake-off
 - [ ] **Phase 3** — RTL + assembler + firmware
@@ -19,13 +19,13 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done · `[!]` blocked
 
 | Gate | Phase | Status |
 |---|---|---|
-| Post-spec | 1 | ⏳ **AWAITING sign-off** — review [`SPEC.md`](challenges/proteus-asic/SPEC.md) |
+| Post-spec | 1 | ⏳ **AWAITING sign-off** — review [`SPEC.md`](challenges/proteus-asic/SPEC.md) + `manifest.yaml` |
 | Post-architecture | 2 | not reached |
 | Pre-submit / pre-spend | 4 | not reached |
 
 ## Current focus
 
-Parked at the **post-spec gate**. Next action: sign off on SPEC.md → start Phase 2.
+Parked at the **post-spec gate**. Next action: sign off on SPEC.md + manifest.yaml → start Phase 2.
 
 ## Metrics
 
@@ -46,5 +46,6 @@ Refresh with: `.venv/bin/python -m loop_core.stats`
 
 - **Phase 0** — `loop_core/` (config, dispatch, orchestrate, log, judge, validate, fetch,
   stats), `roster.yaml`, `ARCHITECTURE.md`, `docs/adr/` (0001–0005).
-- **Phase 1** — `challenges/proteus-asic/SPEC.md`, `snapshot/` (challenge.html + .md +
-  provenance.json), `facts.txt`, `artifacts/phase1-candidates/` (4 extractions + judge).
+- **Phase 1** — `challenges/proteus-asic/SPEC.md` + `manifest.yaml`, `snapshot/` (challenge.html + .md +
+  provenance.json), `facts.txt`, `artifacts/phase1-candidates/` (4 extractions + judge),
+  `artifacts/phase1-manifests/` (4 partitions).
