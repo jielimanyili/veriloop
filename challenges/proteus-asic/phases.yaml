@@ -1,0 +1,13 @@
+# Phase registry for the proteus-asic challenge instance.
+# When a human-gate PR for a phase merges, the workflow runs the NEXT phase's script.
+phases:
+  - name: "1"
+    script: null            # snapshot / extract / partition (done)
+  - name: "1.5"
+    script: null            # proof infrastructure (done)
+  - name: "2"
+    script: challenges/proteus-asic/phase2.py
+  - name: "3"
+    script: challenges/proteus-asic/phase3.py
+  - name: "4"
+    script: challenges/proteus-asic/phase4.py
