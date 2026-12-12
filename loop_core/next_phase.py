@@ -13,7 +13,9 @@ from pathlib import Path
 
 import yaml
 
-from .config import ROOT
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # veriloop root
+
+from loop_core.config import ROOT
 
 DEFAULT_REGISTRY = ROOT / "challenges" / "proteus-asic" / "phases.yaml"
 
