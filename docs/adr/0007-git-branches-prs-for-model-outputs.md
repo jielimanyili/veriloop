@@ -11,17 +11,21 @@ That gives raw I/O history but no diff-able, reviewable artifact history, and it
 
 ## Decision
 
-Track model outputs with Git branches and pull requests:
+Track model outputs with Git branches and pull requests, using a **canonical output
+path** so every candidate is a competing version of the *same* file:
 
-- Each generator's candidate lives on `phase-<N>-model-<name>`, opened as a PR into
-  `phase-<N>-dev` (label `model-candidate`). The orchestrator runs deterministic
-  validators on the PR, comments the verdict + grounded feedback, and drives revisions
-  as new commits.
-- The chosen result lives on `phase-<N>-consolidated`, opened as a single PR into `main`
-  (label `human-gate`). A human reviews, approves, and merges it — this IS the gate.
-- `main` holds only ratified deliverables; candidate artifacts are never committed there.
-  Glue (challenge scaffolding, planning docs) goes straight to `main`; only *primary
-  artifacts* go through branches + the consolidated PR.
+- Each generator is prompted to emit the canonical file (e.g. `SPEC.md`, `isa.md`,
+  `rtl/top.v`) on its own branch `phase-<N>-model-<name>`.
+- Each opens a PR into `phase-<N>-dev` (label `model-candidate`). The orchestrator runs
+  deterministic validators on each PR and comments the verdict + grounded feedback.
+- Consolidation is a **deterministic pick**: the winning candidate's PR is **merged**
+  into `phase-<N>-dev`; the losing PRs are **rejected and closed**. If no single
+  candidate wins cleanly, a *consolidator-model* merges them — still a tracked model
+  output, never a silent edit.
+- One **pending** PR `phase-<N>-dev` → `main` (label `human-gate`) carries the winner.
+  A human reviews, approves, and merges it — this IS the gate.
+- `main` holds only ratified deliverables. The orchestrator never silently authors the
+  canonical file: consolidation is either a pick (visible in PRs) or a model's merge.
 - The orchestrator performs all git/PR operations (models produce text; only the Claude
   CLI could otherwise operate git, and DeepSeek cannot).
 
@@ -31,8 +35,7 @@ Standard Git Flow / GitHub Flow uses `feature/`, `bugfix/`, `hotfix/`, `release/
 `chore/`, `docs/`. We adapt because our primary axis is the phase:
 
 - `phase-<N>-model-<name>` — one per generator (e.g. `phase-2-model-opus`)
-- `phase-<N>-dev` — integration target for model PRs
-- `phase-<N>-consolidated` — orchestrator's chosen result, the human-gate PR to main
+- `phase-<N>-dev` — integration target; the winner is merged here, then PR'd to main
 
 ## Consequences
 
