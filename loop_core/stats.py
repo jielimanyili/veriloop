@@ -9,7 +9,7 @@ from pathlib import Path
 from .config import ROOT
 
 
-def summarize(log_dir: str | Path | None = None) -> dict:
+def summarize(log_dir: str | Path | None = None, step_prefix: str | None = None) -> dict:
     log_dir = Path(log_dir) if log_dir else ROOT / "loop-log"
     path = log_dir / "traces.jsonl"
     if not path.exists():
@@ -19,8 +19,11 @@ def summarize(log_dir: str | Path | None = None) -> dict:
     with open(path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
-            if line:
-                traces.append(json.loads(line))
+            if not line:
+                continue
+            t = json.loads(line)
+            if step_prefix is None or (t.get("step") or "").startswith(step_prefix):
+                traces.append(t)
 
     by_step: dict[str, int] = defaultdict(int)
     by_model: dict[str, dict] = defaultdict(
@@ -52,8 +55,9 @@ def summarize(log_dir: str | Path | None = None) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Summarize loop-log traces.")
     ap.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    ap.add_argument("--step", default=None, help="only include traces whose step starts with this prefix")
     args = ap.parse_args()
-    s = summarize()
+    s = summarize(step_prefix=args.step)
     if args.json:
         print(json.dumps(s, indent=2))
         return
