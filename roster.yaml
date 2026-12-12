@@ -2,16 +2,17 @@
 # role: generator | judge
 providers:
   anthropic:
-    type: cli                 # invoked via the `claude` CLI
+    type: anthropic-api       # direct Anthropic API (portable; works in CI)
+    api_key_env: ANTHROPIC_API_KEY
     models:
       - name: opus
-        id: opus
+        id: claude-opus-5-5
         role: generator
       - name: sonnet
-        id: sonnet
+        id: claude-sonnet-5-5
         role: generator
       - name: judge-opus
-        id: opus
+        id: claude-opus-5-5
         role: judge
   deepseek:
     type: openai-compat

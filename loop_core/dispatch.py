@@ -121,6 +121,35 @@ def _run_openai_compat(prompt, model_id, system, temperature, base_url, api_key)
     }
 
 
+def _run_anthropic_api(prompt, model_id, system, temperature, api_key):
+    import anthropic
+
+    client = anthropic.Anthropic(api_key=api_key)
+    kwargs = {
+        "model": model_id,
+        "max_tokens": 16384,
+        "messages": [{"role": "user", "content": prompt}],
+    }
+    if system:
+        kwargs["system"] = system
+    if temperature is not None:
+        kwargs["temperature"] = temperature
+    start = time.time()
+    resp = client.messages.create(**kwargs)
+    dur = time.time() - start
+    text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+    usage = resp.usage
+    return {
+        "text": text,
+        "reasoning": None,
+        "tokens_in": usage.input_tokens if usage else None,
+        "tokens_out": usage.output_tokens if usage else None,
+        "cost_usd": None,
+        "duration_s": dur,
+        "raw": {"id": resp.id, "model": resp.model},
+    }
+
+
 def dispatch(
     prompt: str,
     model: str,
@@ -137,6 +166,11 @@ def dispatch(
 
     if provider["type"] == "cli":
         result = _run_claude(prompt, m["id"], system)
+    elif provider["type"] == "anthropic-api":
+        api_key = os.environ.get(provider.get("api_key_env", "ANTHROPIC_API_KEY"), "")
+        if not api_key:
+            raise RuntimeError(f"missing {provider.get('api_key_env', 'ANTHROPIC_API_KEY')} for provider {prov_name}")
+        result = _run_anthropic_api(prompt, m["id"], system, temperature, api_key)
     elif provider["type"] == "openai-compat":
         base_url = os.environ.get(provider["base_url_env"], "")
         api_key = os.environ.get(provider["api_key_env"], "")
