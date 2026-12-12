@@ -10,8 +10,8 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done · `[!]` blocked
 
 - [x] **Phase 0** — scaffold + dispatch harness + trace logging (`fb12928`)
 - [x] **Phase 1** — requirements extraction + deliverable partition → [`SPEC.md`](challenges/proteus-asic/SPEC.md) + `manifest.yaml`
-- [ ] **Phase 1.5** — self-provisioning (knowledge pack + validator meta-validation)
-- [ ] **Phase 2** — ISA + architecture bake-off
+- [x] **Phase 1.5** — proof infrastructure (mutation-testing, eval/fewshot, auto-trigger) → PR #18
+- [~] **Phase 2** — ISA + architecture bake-off (in progress)
 - [ ] **Phase 3** — RTL + assembler + firmware
 - [ ] **Phase 4** — verification + Tiny Tapeout flow + write-up
 
@@ -25,7 +25,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done · `[!]` blocked
 
 ## Current focus
 
-Phase 1 ratified (PR #17). Next: Phase 1.5 (proof infrastructure) or Phase 2 (architecture bake-off).
+Phase 1.5 ratified (PR #18). Phase 2 (architecture bake-off) in progress.
 
 ## Metrics
 
