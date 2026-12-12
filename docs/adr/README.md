@@ -10,6 +10,7 @@ Lightweight records of significant architectural decisions for VeriLoop.
 | 0004 | [Multi-model generation & consolidation](0004-multi-model-generation-and-consolidation.md) | accepted |
 | 0005 | [Python host tooling & config-driven roster](0005-python-host-tooling-and-config-driven-roster.md) | accepted |
 | 0006 | [Dogfooding — solve instances through the platform's own loop](0006-dogfooding-solve-through-the-loop.md) | accepted |
+| 0007 | [Git branches + PRs as the model-output tracking surface](0007-git-branches-prs-for-model-outputs.md) | accepted |
 
 ## Format
 
